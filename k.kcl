@@ -1,6 +1,6 @@
 package {
     name = "audio_buffer"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1557 K 低延迟环形缓冲 (图形与媒体 / 音频编解码)"
