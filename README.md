@@ -1,6 +1,6 @@
 # k-audio-buffer
 
-K1557 · 低延迟环形缓冲 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1557 · 低延迟环形缓冲 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 低延迟音频环形缓冲(SPSC)入队器，保证整帧原子写入且剩余空间不足时绝不覆盖未读帧。
 
@@ -11,7 +11,7 @@ K1557 · 低延迟环形缓冲 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import audio_buffer;`：
 
 ```sh
-k add kense-labs/k-audio-buffer --version "^0.1.0"
+k add kense-labs/k-audio-buffer --version "^0.1.1"
 k lock
 k audit
 ```
