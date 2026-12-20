@@ -1,7 +1,7 @@
 namespace audio_buffer;
 
 import std;
-import .internal.core;
+import .internal.audio_buffer_core;
 
 struct AudioRing {
     capacity:  i64 = 64,
@@ -31,6 +31,6 @@ fn enqueue_audio(ring: AudioRing&, frames: i64) -> EnqueueResult {
         return EnqueueResult { ok: false, rc: 2, .. };
     }
     ring.used += frames;
-    ring.write_pos = core::wrap_ptr(ring.write_pos, frames, ring.capacity);
+    ring.write_pos = audio_buffer_core::wrap_ptr(ring.write_pos, frames, ring.capacity);
     return EnqueueResult { ok: true, rc: 0, used: ring.used, write_pos: ring.write_pos };
 }
