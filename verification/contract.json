@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 低延迟音频环形缓冲(SPSC)入队器，保证整帧原子写入且剩余空间不足时绝不覆盖未读帧。",
+  "domain": "缓冲区容量、已有帧数与写入帧数共 24 组环形缓冲验证。",
+  "mutant": [
+    "    if frames > ring.capacity - ring.used {",
+    "    if frames > ring.capacity - ring.used + 8 {"
+  ]
+}
