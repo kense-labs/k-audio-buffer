@@ -16,14 +16,14 @@ struct EnqueueResult {
     write_pos: i64  = 0,
 }
 
-fn buffer_diagnostic(rc: i64) -> const u8[:] {
+inline fn buffer_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ring_or_frames"; }
     if rc == 2 { return "audio_ring_overflow"; }
     return "unknown_error";
 }
 
-fn enqueue_audio(ring: AudioRing&, frames: i64) -> EnqueueResult {
+inline fn enqueue_audio(ring: AudioRing&, frames: i64) -> EnqueueResult {
     if ring.capacity <= 0 || ring.used < 0 || ring.used > ring.capacity || frames <= 0 {
         return EnqueueResult { ok: false, rc: 1, .. };
     }
